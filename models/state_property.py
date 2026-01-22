@@ -17,6 +17,13 @@ class EstateProperty(models.Model):
     garage = fields.Boolean()
     garden = fields.Boolean()
     garden_area = fields.Integer()
+    active = fields.Boolean(default=True)
+    state =fields.Selection([
+        ('new', 'New'), 
+        ('offer_received', 'Offer Received'), 
+        ('offer_accepted', 'Offer Accepted'), 
+        ('sold', 'Sold'), 
+        ('canceled', 'Canceled')], default='new', required=True, copy=False)
     garden_orientation = fields.Selection(
         selection=[
             ("north", "North"),
